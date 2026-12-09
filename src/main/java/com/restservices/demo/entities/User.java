@@ -1,10 +1,13 @@
 package com.restservices.demo.entities;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -37,11 +40,13 @@ public class User {
     @Column(name = "SSN", length = 50, nullable = false, unique = true)
     private String ssn;
 
+    @OneToMany (mappedBy = "user")
+    private List<Order> orders;
+
     // Constructors, getters and setters
     public User() {
     }
 
-    
     public User(Long id, String username, String firstName, String lastName, String email, String role, String ssn) {
         this.id = id;
         this.username = username;
@@ -95,10 +100,19 @@ public class User {
     public void setSsn(String ssn) {
         this.ssn = ssn;
     }
+    
     @Override
     public String toString() {
         return "User [id=" + id + ", username=" + username + ", firstName=" + firstName + ", lastName=" + lastName
                 + ", email=" + email + ", role=" + role + ", ssn=" + ssn + "]";
+    }
+
+    public List<Order> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(List<Order> orders) {
+        this.orders = orders;
     }
     
 }
