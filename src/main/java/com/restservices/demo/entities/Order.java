@@ -1,5 +1,7 @@
 package com.restservices.demo.entities;
 
+import org.springframework.hateoas.RepresentationModel;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -13,7 +15,7 @@ import jakarta.persistence.Table;
 
 @Entity 
 @Table (name = "orders")
-public class Order {
+public class Order extends RepresentationModel<Order> {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long orderId;

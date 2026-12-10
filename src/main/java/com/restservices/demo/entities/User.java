@@ -12,9 +12,10 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import org.springframework.hateoas.RepresentationModel;
 @Entity
 @Table(name="users")
-public class User {
+public class User extends RepresentationModel<User> {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
