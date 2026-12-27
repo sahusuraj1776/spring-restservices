@@ -14,11 +14,13 @@ import jakarta.validation.constraints.Size;
 
 import org.springframework.hateoas.RepresentationModel;
 
+import com.fasterxml.jackson.annotation.JsonFilter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @Entity
 @Table(name="users")
-@JsonIgnoreProperties({"lastName","firstName"})
+@JsonFilter("userFilter")
+// @JsonIgnoreProperties({"lastName","firstName"})  -- @JsonIgnore    =>   @JsonIgnore  -- Static Filtering
 public class User extends RepresentationModel<User> {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -43,7 +45,7 @@ public class User extends RepresentationModel<User> {
     private String role;
 
     @Column(name = "SSN", length = 50, nullable = false, unique = true)
-    @JsonIgnore
+    // @JsonIgnore    =>   @JsonIgnore  -- Static Filtering
     private String ssn;
 
     @OneToMany (mappedBy = "user")
